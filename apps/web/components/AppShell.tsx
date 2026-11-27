@@ -8,7 +8,7 @@ import { useWallet } from "@/lib/wallet";
 import { useBalances } from "@/lib/hooks";
 import { formatAmount } from "@/lib/format";
 import type { Role } from "@/lib/orders";
-import { AddressChip, Button, ButtonLink, Logo, LogoMark, RoleTag } from "./ui";
+import { AddressChip, Button, ButtonLink, Logo, LogoMark, RoleTag, Spinner } from "./ui";
 
 type NavItem = { href: string; label: string; icon: React.ReactNode; exact?: boolean };
 
@@ -85,7 +85,7 @@ function WithPath({ children }: { children: (pathname: string | null) => React.R
 }
 
 export function AppShell({ role, children }: { role: Role; children: React.ReactNode }) {
-  const { address, openConnect, disconnect } = useWallet();
+  const { address, openConnect, disconnect, wrongNetwork } = useWallet();
   const { balances } = useBalances(address);
   const roleLabel = role === "buyer" ? "Buying" : "Supplying";
 
@@ -143,6 +143,12 @@ export function AppShell({ role, children }: { role: Role; children: React.React
       </header>
 
       <main className="min-w-0 flex-1 px-6 pt-4 pb-[calc(8rem+env(safe-area-inset-bottom))] md:px-8 lg:px-10 lg:pt-8 lg:pb-12">
+        {wrongNetwork ? (
+          <div role="status" className="mb-5 flex items-center gap-3 rounded-xl bg-amber-tint px-4 py-3 text-[13.5px] leading-normal">
+            <span className="flex-none text-amber"><Spinner size={14} /></span>
+            <span><span className="font-medium">Your wallet is on another network.</span> <span className="text-muted">Switch it to Testnet and we&apos;ll pick it up automatically.</span></span>
+          </div>
+        ) : null}
         <div className="mx-auto w-full max-w-[1120px]">{children}</div>
       </main>
 

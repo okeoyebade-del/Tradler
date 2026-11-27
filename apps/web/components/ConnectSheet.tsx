@@ -7,7 +7,7 @@ import { Spinner } from "./ui";
 
 /** Connect-on-act: a bottom sheet on phones, a centred modal on desktop. */
 export function ConnectSheet() {
-  const { intent, wallets, walletsLoaded, connecting, error, connectWith, closeConnect } = useWallet();
+  const { intent, wallets, walletsLoaded, connecting, error, switching, connectWith, closeConnect } = useWallet();
   const open = intent !== null;
   const panel = useRef<HTMLElement>(null);
 
@@ -79,6 +79,16 @@ export function ConnectSheet() {
                 <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" /></svg>
               </button>
             </div>
+
+            {switching ? (
+              <div role="status" className="flex gap-3 rounded-xl bg-amber-tint p-3.5 text-[13.5px] leading-normal text-text">
+                <span className="mt-0.5 flex-none text-amber"><Spinner size={14} /></span>
+                <span className="flex flex-col gap-1">
+                  <span className="font-medium">Switch your wallet to Testnet</span>
+                  <span className="text-muted">Your wallet is on another network. In Freighter, open the extension, tap the network at the top and pick <span className="text-text">Test Net</span>. We&apos;ll connect as soon as you switch.</span>
+                </span>
+              </div>
+            ) : null}
 
             {error ? (
               <div role="alert" className="flex gap-3 rounded-xl bg-red-tint p-3.5 text-[13.5px] leading-normal text-text">

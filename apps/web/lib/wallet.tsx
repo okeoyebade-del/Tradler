@@ -13,6 +13,8 @@ interface WalletState {
   ready: boolean;
   wrongNetwork: boolean;
   wallets: ISupportedWallet[];
+  /** True while we wait for the user to switch their wallet to Testnet; it connects by itself once they do. */
+  switching: boolean;
   /** True once the wallet list has been looked up (even if it came back empty). */
   walletsLoaded: boolean;
   /** Non-null while the connect sheet is open; holds the intent line ("To create this order"). */
@@ -47,6 +49,14 @@ export function WalletProvider({ children }: { children: React.ReactNode }) {
   const [error, setError] = useState<string | null>(null);
   const [wrongNetwork, setWrongNetwork] = useState(false);
   const [walletsLoaded, setWalletsLoaded] = useState(false);
+  // A wallet that answered but is on another network: we keep checking and connect it the moment it switches.
+  const [pending, setPending] = useState<{ walletId: string; address: string } | null>(null);
+  // The connected wallet, if it can report its network; checked in the background so a switch away is noticed.
+  const [watching, setWatching] = useState<string | null>(null);
+  const pendingRef = useRef(pending);
+  useEffect(() => {
+    pendingRef.current = pending;
+  }, [pending]);
   const waiters = useRef<{ resolve: (a: string) => void; reject: (e: Error) => void }[]>([]);
 
   useEffect(() => {
@@ -54,19 +64,19 @@ export function WalletProvider({ children }: { children: React.ReactNode }) {
     (async () => {
       // Only wallets that work without extra setup. MetaMask's Stellar snap is left out: it tries to
       // restore a session as soon as it's constructed and times out when the snap isn't installed.
-      const [{ StellarWalletsKit }, { Networks }, varial, albedo, xbull, lobstr, rabet, hana] = await Promise.all([
+      // Lobstr is left out too: its extension can't be told which network to sign for, so it can't use Testnet.
+      const [{ StellarWalletsKit }, { Networks }, varial, albedo, xbull, rabet, hana] = await Promise.all([
         import("@creit.tech/stellar-wallets-kit/sdk"),
         import("@creit.tech/stellar-wallets-kit/types"),
         import("@creit.tech/stellar-wallets-kit/modules/varial"),
         import("@creit.tech/stellar-wallets-kit/modules/albedo"),
         import("@creit.tech/stellar-wallets-kit/modules/xbull"),
-        import("@creit.tech/stellar-wallets-kit/modules/lobstr"),
         import("@creit.tech/stellar-wallets-kit/modules/rabet"),
         import("@creit.tech/stellar-wallets-kit/modules/hana"),
       ]);
       if (cancelled) return;
       StellarWalletsKit.init({
-        modules: [new varial.VarialModule(), new xbull.xBullModule(), new albedo.AlbedoModule(), new lobstr.LobstrModule(), new rabet.RabetModule(), new hana.HanaModule()],
+        modules: [new varial.VarialModule(), new xbull.xBullModule(), new albedo.AlbedoModule(), new rabet.RabetModule(), new hana.HanaModule()],
         network: Networks.TESTNET,
       });
       kit.current = StellarWalletsKit;
@@ -93,8 +103,14 @@ export function WalletProvider({ children }: { children: React.ReactNode }) {
           } catch {
             /* wallet can't report its network; signing will catch a mismatch */
           }
-          if (!cancelled && a && sameNetwork) setAddress(a);
-          if (!cancelled && !sameNetwork) setWrongNetwork(true);
+          if (!cancelled && a && sameNetwork) {
+            setAddress(a);
+            setWatching(saved);
+          }
+          if (!cancelled && a && !sameNetwork) {
+            setWrongNetwork(true);
+            setPending({ walletId: saved, address: a });
+          }
         } catch {
           /* wallet locked or permission revoked; stay disconnected */
         }
@@ -123,8 +139,59 @@ export function WalletProvider({ children }: { children: React.ReactNode }) {
   const closeConnect = useCallback(() => {
     setIntent(null);
     setConnecting(null);
+    // Only a first-time connect is abandoned; a connected wallet that switched away keeps being watched.
+    if (!addressRef.current) setPending(null);
     finishWaiters(null, new Error("Connection cancelled"));
   }, [finishWaiters]);
+
+  const complete = useCallback(
+    (walletId: string, a: string, reportsNetwork: boolean) => {
+      setWrongNetwork(false);
+      setPending(null);
+      setAddress(a);
+      setWatching(reportsNetwork ? walletId : null);
+      try {
+        localStorage.setItem(STORAGE_KEY, walletId);
+      } catch {
+        /* ignore */
+      }
+      setIntent(null);
+      setConnecting(null);
+      finishWaiters(a);
+    },
+    [finishWaiters, setAddress],
+  );
+
+  // Waiting for a network switch: check every 1.5 s and connect the moment the wallet is on Testnet.
+  useEffect(() => {
+    if (!pending) return;
+    const t = setInterval(async () => {
+      try {
+        const net = await kit.current?.getNetwork();
+        if (net?.networkPassphrase === NETWORK_PASSPHRASE) complete(pending.walletId, pending.address, true);
+      } catch {
+        /* wallet locked for a moment; keep checking */
+      }
+    }, 1500);
+    return () => clearInterval(t);
+  }, [pending, complete]);
+
+  // While connected, notice if the user switches the wallet away from Testnet.
+  useEffect(() => {
+    if (!watching || !address) return;
+    const t = setInterval(async () => {
+      try {
+        const net = await kit.current?.getNetwork();
+        if (net?.networkPassphrase && net.networkPassphrase !== NETWORK_PASSPHRASE) {
+          setWrongNetwork(true);
+          setPending({ walletId: watching, address });
+        }
+      } catch {
+        /* ignore */
+      }
+    }, 5000);
+    return () => clearInterval(t);
+  }, [watching, address]);
 
   const connectWith = useCallback(
     async (walletId: string) => {
@@ -135,33 +202,27 @@ export function WalletProvider({ children }: { children: React.ReactNode }) {
       try {
         k.setWallet(walletId);
         const { address: a } = await k.fetchAddress();
+        let reportsNetwork = false;
         try {
           const net = await k.getNetwork();
-          setWrongNetwork(Boolean(net?.networkPassphrase) && net.networkPassphrase !== NETWORK_PASSPHRASE);
+          reportsNetwork = Boolean(net?.networkPassphrase);
           if (net?.networkPassphrase && net.networkPassphrase !== NETWORK_PASSPHRASE) {
-            setError("Your wallet is on a different network. Switch it to Stellar Testnet, then connect again.");
+            // Wallets can't be switched from a website, so we wait for the user and connect as soon as they do.
+            setWrongNetwork(true);
+            setPending({ walletId, address: a });
             setConnecting(null);
             return;
           }
         } catch {
-          /* some wallets can't report their network; signing will catch a mismatch */
+          /* Albedo, xBull, Rabet and Hana don't report a network; we pass Testnet with every signature instead */
         }
-        setWrongNetwork(false);
-        setAddress(a);
-        try {
-          localStorage.setItem(STORAGE_KEY, walletId);
-        } catch {
-          /* ignore */
-        }
-        setIntent(null);
-        setConnecting(null);
-        finishWaiters(a);
+        complete(walletId, a, reportsNetwork);
       } catch (e) {
         setConnecting(null);
         setError(e instanceof Error && e.message ? e.message : "Couldn't connect. Open your wallet, approve Tradler, then try again.");
       }
     },
-    [finishWaiters, setAddress],
+    [complete],
   );
 
   const disconnect = useCallback(async () => {
@@ -176,11 +237,15 @@ export function WalletProvider({ children }: { children: React.ReactNode }) {
       /* ignore */
     }
     setAddress(null);
+    setPending(null);
+    setWatching(null);
+    setWrongNetwork(false);
   }, [setAddress]);
 
   const requireWallet = useCallback(
     (i: string) => {
-      if (addressRef.current) return Promise.resolve(addressRef.current);
+      // On the wrong network, signing would fail: show the sheet and carry on once the wallet is on Testnet.
+      if (addressRef.current && !pendingRef.current) return Promise.resolve(addressRef.current);
       return new Promise<string>((resolve, reject) => {
         waiters.current.push({ resolve, reject });
         openConnect(i);
@@ -198,9 +263,10 @@ export function WalletProvider({ children }: { children: React.ReactNode }) {
     return k.signTransaction(xdr, { networkPassphrase: opts?.networkPassphrase ?? NETWORK_PASSPHRASE, address: a });
   }, []);
 
+  const switching = pending !== null;
   const value = useMemo<WalletState>(
-    () => ({ address, ready, wrongNetwork, wallets, walletsLoaded, intent, connecting, error, requireWallet, openConnect, closeConnect, connectWith, disconnect, signTransaction }),
-    [address, ready, wrongNetwork, wallets, walletsLoaded, intent, connecting, error, requireWallet, openConnect, closeConnect, connectWith, disconnect, signTransaction],
+    () => ({ address, ready, wrongNetwork, switching, wallets, walletsLoaded, intent, connecting, error, requireWallet, openConnect, closeConnect, connectWith, disconnect, signTransaction }),
+    [address, ready, wrongNetwork, switching, wallets, walletsLoaded, intent, connecting, error, requireWallet, openConnect, closeConnect, connectWith, disconnect, signTransaction],
   );
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
