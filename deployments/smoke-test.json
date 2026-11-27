@@ -1,0 +1,139 @@
+{
+  "ranAt": "2026-11-26T17:14:47Z",
+  "escrowContractId": "CACYMFHPJ2B5FHKOYCQ2S3U4LMLAV74JSBVYLU32P6EESK3MXVSEQS76",
+  "participants": {
+    "buyer": "GBBQCWWJPY7BTHUEKKMFEQO32YRCFS7UANBEV3DUPHDEPOL7B4ROSH5G",
+    "supplier": "GCXU4FNVWFLFFVIQ3MZAMQCLVFX24INRN27JAGZ6GEJN2LCWLABUQVGK",
+    "stranger": "GAZCPFX72O3P6C24QP3SS3YP5HUCEDPQZ5CER2SLZVIE4TPK5WBYWILC"
+  },
+  "passed": 14,
+  "total": 14,
+  "steps": [
+    {
+      "id": "S01",
+      "scenario": "Buyer creates and funds order #4 (100 TUSDC)",
+      "expected": "Funded; escrow +100 TUSDC",
+      "actual": "Funded; escrow +100 TUSDC",
+      "pass": true,
+      "txHash": "7c12c4141dee98ebff491c97d7ba9adb441e52e0c3434a917b341f10f3dc5a63",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/7c12c4141dee98ebff491c97d7ba9adb441e52e0c3434a917b341f10f3dc5a63"
+    },
+    {
+      "id": "S02",
+      "scenario": "Funds secured: supplier not paid while in escrow",
+      "expected": "supplier balance unchanged",
+      "actual": "unchanged",
+      "pass": true,
+      "txHash": null,
+      "explorer": null
+    },
+    {
+      "id": "S03",
+      "scenario": "Stranger attempts release",
+      "expected": "rejected: Unauthorized (#1)",
+      "actual": "rejected: #1",
+      "pass": true,
+      "txHash": null,
+      "explorer": null
+    },
+    {
+      "id": "S04",
+      "scenario": "Supplier attempts release before delivery",
+      "expected": "rejected: InvalidState (#3)",
+      "actual": "rejected: #3",
+      "pass": true,
+      "txHash": null,
+      "explorer": null
+    },
+    {
+      "id": "S05",
+      "scenario": "Supplier marks processing",
+      "expected": "Processing",
+      "actual": "Processing",
+      "pass": true,
+      "txHash": "40fa953828250b2cb5ea8814bc498a24b1913ecabe5891f8efd0065a8978b16f",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/40fa953828250b2cb5ea8814bc498a24b1913ecabe5891f8efd0065a8978b16f"
+    },
+    {
+      "id": "S06",
+      "scenario": "Supplier marks shipped (tracking TRK-1795713099)",
+      "expected": "Shipped",
+      "actual": "Shipped",
+      "pass": true,
+      "txHash": "4b1379b7358f8fbe4c3b1851cc842d7bc4fdae5b577c505c2087fe871bf72171",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/4b1379b7358f8fbe4c3b1851cc842d7bc4fdae5b577c505c2087fe871bf72171"
+    },
+    {
+      "id": "S07",
+      "scenario": "Supplier submits delivery confirmation note",
+      "expected": "Delivered",
+      "actual": "Delivered",
+      "pass": true,
+      "txHash": "7e72a64d021b9b28deb496b6e8880ea8e44dc39e5bac4600660844175ddbb491",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/7e72a64d021b9b28deb496b6e8880ea8e44dc39e5bac4600660844175ddbb491"
+    },
+    {
+      "id": "S08",
+      "scenario": "Buyer confirms delivery",
+      "expected": "Confirmed",
+      "actual": "Confirmed",
+      "pass": true,
+      "txHash": "6bb406ee337c5c21c806d4c5a5b30bc118971b40bf81dd36456b8967d0ea8eb3",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/6bb406ee337c5c21c806d4c5a5b30bc118971b40bf81dd36456b8967d0ea8eb3"
+    },
+    {
+      "id": "S09",
+      "scenario": "Supplier releases payment",
+      "expected": "Released; supplier +100 TUSDC",
+      "actual": "Released; supplier +100 TUSDC",
+      "pass": true,
+      "txHash": "75448ffa21a99a1bd6c3d1475fec9a07ccd1c33d8c557438f978773a9117aa64",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/75448ffa21a99a1bd6c3d1475fec9a07ccd1c33d8c557438f978773a9117aa64"
+    },
+    {
+      "id": "S10",
+      "scenario": "Duplicate release attempt",
+      "expected": "rejected: InvalidState (#3), no second payout",
+      "actual": "rejected: #3, balance unchanged",
+      "pass": true,
+      "txHash": null,
+      "explorer": null
+    },
+    {
+      "id": "S11",
+      "scenario": "Buyer creates and funds order #5",
+      "expected": "Funded",
+      "actual": "Funded",
+      "pass": true,
+      "txHash": "d946c64fe0d2a08a9c4a25b9d140bd6533449194f369772dfe7a79da9db2766d",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/d946c64fe0d2a08a9c4a25b9d140bd6533449194f369772dfe7a79da9db2766d"
+    },
+    {
+      "id": "S12",
+      "scenario": "Buyer cancels funded order",
+      "expected": "Refunded; buyer +100 TUSDC",
+      "actual": "Refunded; buyer +100 TUSDC",
+      "pass": true,
+      "txHash": "f1d18e777739c06663edd53f4236beef6db0a60af8f8cc4a2d9332faea4f614e",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/f1d18e777739c06663edd53f4236beef6db0a60af8f8cc4a2d9332faea4f614e"
+    },
+    {
+      "id": "S13",
+      "scenario": "Repeat cancellation",
+      "expected": "rejected: InvalidState (#3)",
+      "actual": "rejected: #3",
+      "pass": true,
+      "txHash": null,
+      "explorer": null
+    },
+    {
+      "id": "S14",
+      "scenario": "Escrow balance equals total_locked",
+      "expected": "equal",
+      "actual": "equal (0)",
+      "pass": true,
+      "txHash": null,
+      "explorer": null
+    }
+  ]
+}

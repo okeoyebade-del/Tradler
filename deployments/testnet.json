@@ -1,0 +1,32 @@
+{
+  "network": "testnet",
+  "rpcUrl": "https://soroban-testnet.stellar.org",
+  "networkPassphrase": "Test SDF Network ; September 2015",
+  "escrowContractId": "CACYMFHPJ2B5FHKOYCQ2S3U4LMLAV74JSBVYLU32P6EESK3MXVSEQS76",
+  "wasmHash": "ecb04e655981d37a787906c14aa5dba754a142738ab6f40b388586e5b39a3d49",
+  "deployTxHash": "e185b997ebb56d8295bbc21d235487009ce30e42ba549c6d0848ec6ebb395757",
+  "admin": "GCBBVHH5XTZNQC7WJYNPPWRTXRT7S5RQ72JFPIOFINQVTEI3UE3UX2YS",
+  "reviewBounds": {
+    "min": 60,
+    "max": 2592000
+  },
+  "tokens": {
+    "TUSDC": {
+      "contractId": "CB3W6NO66XZCKCHL2AJ4FQ7S55CSSUVHZSLDI6RZKYSQ3AXFMX2EDJDG",
+      "code": "TUSDC",
+      "issuer": "GCHLVYX36OPYXM4DEKNORKRZGYOKAI4UIO3HJXYMFL3BPW562KGKRSII",
+      "decimals": 7
+    },
+    "XLM": {
+      "contractId": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+      "code": "XLM",
+      "issuer": null,
+      "decimals": 7
+    }
+  },
+  "deployedAt": "2026-11-26T17:01:33Z",
+  "explorer": {
+    "contract": "https://stellar.expert/explorer/testnet/contract/CACYMFHPJ2B5FHKOYCQ2S3U4LMLAV74JSBVYLU32P6EESK3MXVSEQS76",
+    "deployTx": "https://stellar.expert/explorer/testnet/tx/e185b997ebb56d8295bbc21d235487009ce30e42ba549c6d0848ec6ebb395757"
+  }
+}
