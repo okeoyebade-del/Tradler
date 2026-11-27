@@ -29,7 +29,7 @@ Contract:
 
 ```bash
 cargo test
-cargo build --release --target wasm32v1-none -p tradler-escrow
+stellar contract build --package tradler-escrow   # needs stellar-cli 25.2+
 ```
 
 Web app (Node 24, pnpm):

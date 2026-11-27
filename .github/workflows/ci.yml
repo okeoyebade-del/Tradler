@@ -24,8 +24,9 @@ jobs:
         run: cargo fmt --all -- --check
       - name: Test
         run: cargo test --locked
+      - uses: stellar/stellar-cli@v30.0.1
       - name: Build wasm
-        run: cargo build --locked --release --target wasm32v1-none -p tradler-escrow
+        run: stellar contract build --package tradler-escrow
 
   web:
     name: Web (Next.js)
@@ -36,6 +37,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
+        with:
+          package_json_file: apps/web/package.json
       - uses: actions/setup-node@v4
         with:
           node-version: 24
