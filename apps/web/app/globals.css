@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+/* Tradler · Vault Indigo (dark). One theme for buyer and supplier apps. */
+@theme {
+  --color-bg: #0b0b0f;
+  --color-surface: #131318;
+  --color-raised: #1b1b22;
+  --color-raised-2: #24242d;
+  --color-border: #2a2a35;
+  --color-hairline: #1f1f28;
+  --color-text: #f2f2f5;
+  --color-muted: #9a9aad;
+  --color-subtle: #82829a;
+  --color-accent: #8b8bff;
+  --color-accent-hover: #a3a3ff;
+  --color-accent-solid: #5b5bf0;
+  --color-accent-solid-hover: #4c4ce4;
+  --color-accent-tint: #7b7bff24;
+  --color-amber: #f5b940;
+  --color-amber-tint: #f5b94024;
+  --color-green: #4cd490;
+  --color-green-tint: #4cd49024;
+  --color-red: #ff7a7a;
+  --color-red-dot: #ff6161;
+  --color-red-tint: #ff616124;
+  --color-red-solid: #d13a40;
+  --color-neutral: #a1a1b3;
+  --color-neutral-dot: #8e8ea0;
+  --color-neutral-tint: #8e8ea024;
+  --color-input-border: #606074;
+
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-serif: var(--font-instrument), ui-serif, Georgia, serif;
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  background: var(--color-bg);
+  color-scheme: dark;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes tr-drift {
+  0% { transform: translate(-8%, -6%) scale(1); }
+  50% { transform: translate(10%, 6%) scale(1.15); }
+  100% { transform: translate(-8%, -6%) scale(1); }
+}
+@keyframes tr-marquee { to { transform: translateX(-50%); } }
+@keyframes tr-spin { to { transform: rotate(360deg); } }
+@keyframes tr-halo {
+  0%, 100% { box-shadow: 0 0 0 0 #f5b94040; }
+  50% { box-shadow: 0 0 0 6px #f5b94000; }
+}
+@keyframes tr-step {
+  0%, 22% { border-top-color: var(--color-accent); opacity: 1; }
+  25%, 100% { border-top-color: var(--color-hairline); opacity: 0.62; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
