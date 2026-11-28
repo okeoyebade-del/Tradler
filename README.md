@@ -43,6 +43,21 @@ pnpm dev                     # http://localhost:3000
 
 You need a Stellar wallet (Freighter, xBull, Albedo, Lobstr, Rabet or Hana) set to Testnet to create or act on orders. Browsing works without one.
 
+## Evidence
+
+| Item | Where |
+| --- | --- |
+| Source code | this repository |
+| Deployed escrow contract | [`CACYMFHP…SEQS76`](https://stellar.expert/explorer/testnet/contract/CACYMFHPJ2B5FHKOYCQ2S3U4LMLAV74JSBVYLU32P6EESK3MXVSEQS76) |
+| Testnet transactions + explorer links | [docs/evidence/transactions.md](docs/evidence/transactions.md), [docs/evidence/e2e-report.md](docs/evidence/e2e-report.md) |
+| Demo recording | [docs/evidence/demo.mp4](docs/evidence/demo.mp4) |
+| Screenshots | [docs/evidence/screenshots](docs/evidence/screenshots) |
+| Escrow lifecycle, authorization, refunds | [docs/TECHNICAL.md](docs/TECHNICAL.md) |
+| Contract test results | [docs/evidence/contract-tests.txt](docs/evidence/contract-tests.txt) |
+| End-to-end test report | [docs/evidence/e2e-report.md](docs/evidence/e2e-report.md) |
+| Deployment and setup | [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) |
+| CI | [GitHub Actions](https://github.com/okeoyebade-del/Tradler/actions) |
+
 ## Docs
 
 - [architecture.md](architecture.md): product and system design
