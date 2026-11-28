@@ -2,6 +2,8 @@
 
 Supplier payment escrow on Stellar. A buyer locks the payment in a Soroban contract when they place an order. It is released to the supplier once delivery is confirmed, and refunded to the buyer if the order is cancelled. Tradler never holds the funds: the contract does.
 
+**Live app:** https://www.tradler.xyz · **Demo video:** https://www.tradler.xyz/demo.mp4
+
 ## Layout
 
 | Path | What |
@@ -47,10 +49,11 @@ You need a Stellar wallet (Freighter, xBull, Albedo, Lobstr, Rabet or Hana) set 
 
 | Item | Where |
 | --- | --- |
+| Live app (buyer + supplier dashboards) | https://www.tradler.xyz ([buyer](https://www.tradler.xyz/buy) · [supplier](https://www.tradler.xyz/supply)) |
 | Source code | this repository |
 | Deployed escrow contract | [`CACYMFHP…SEQS76`](https://stellar.expert/explorer/testnet/contract/CACYMFHPJ2B5FHKOYCQ2S3U4LMLAV74JSBVYLU32P6EESK3MXVSEQS76) |
 | Testnet transactions + explorer links | [docs/evidence/transactions.md](docs/evidence/transactions.md), [docs/evidence/e2e-report.md](docs/evidence/e2e-report.md) |
-| Demo recording | [docs/evidence/demo.mp4](docs/evidence/demo.mp4) |
+| Demo recording | [watch online](https://www.tradler.xyz/demo.mp4) · [docs/evidence/demo.mp4](docs/evidence/demo.mp4) |
 | Screenshots | [docs/evidence/screenshots](docs/evidence/screenshots) |
 | Escrow lifecycle, authorization, refunds | [docs/TECHNICAL.md](docs/TECHNICAL.md) |
 | Contract test results | [docs/evidence/contract-tests.txt](docs/evidence/contract-tests.txt) |
