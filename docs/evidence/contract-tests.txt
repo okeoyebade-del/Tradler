@@ -1,46 +1,51 @@
+# Tradler escrow contract: automated test results
+# Run: 2026-11-28T13:11:45Z · cargo 1.99.1 (5f94df478 2026-08-27) · soroban-sdk 29.0.1
+# Command: cargo test -p tradler-escrow -- --test-threads=4
+
+running 45 tests
 test test::admin::constructor_rejects_inverted_review_bounds - should panic ... ok
 test test::admin::config_reflects_constructor ... ok
 test test::admin::token_management_requires_admin_signature ... ok
 test test::admin::transfer_admin_hands_over_allowlist_control ... ok
+test test::admin::c28_admin_has_no_power_over_orders ... ok
+test test::cancel::c19_cancel_unfunded_order ... ok
+test test::admin::c29_removing_a_token_blocks_new_orders_but_not_settlement ... ok
 test test::cancel::c20_cancel_funded_order_refunds_buyer_atomically ... ok
 test test::cancel::c21_supplier_cancel_at_delivered_refunds_buyer ... ok
-test test::cancel::c19_cancel_unfunded_order ... ok
-test test::admin::c28_admin_has_no_power_over_orders ... ok
-test test::admin::c29_removing_a_token_blocks_new_orders_but_not_settlement ... ok
 test test::cancel::c22_buyer_cannot_cancel_in_progress_before_deadline ... ok
 test test::cancel::c23_buyer_can_cancel_after_missed_deadline ... ok
-test test::cancel::c27_stranger_cannot_cancel ... ok
-test test::create::c01_create_order_stores_indexes_and_emits ... ok
 test test::cancel::c25_cancel_twice_rejected ... ok
-test test::create::c01b_create_requires_buyer_signature ... ok
+test test::cancel::c27_stranger_cannot_cancel ... ok
 test test::cancel::c24_buyer_cannot_cancel_delivered_nobody_cancels_confirmed ... ok
+test test::create::c01b_create_requires_buyer_signature ... ok
+test test::create::c01_create_order_stores_indexes_and_emits ... ok
 test test::create::c02_duplicate_reference_same_buyer_rejected ... ok
-test test::create::unknown_order_not_found ... ok
 test test::cancel::supplier_may_cancel_in_progress_orders_any_time ... ok
 test test::create::c03_same_reference_different_buyer_allowed ... ok
+test test::create::unknown_order_not_found ... ok
 test test::create::c04_invalid_inputs_rejected ... ok
-test test::fulfil::c10_supplier_fulfilment_path ... ok
 test test::fulfil::c11_delivery_note_and_shipment_ref_length_limits ... ok
+test test::fulfil::c10_supplier_fulfilment_path ... ok
 test test::fulfil::c12_only_supplier_updates_fulfilment ... ok
+test test::fulfil::c13_fulfilment_requires_correct_state ... ok
 test test::fulfil::ship_directly_from_funded_without_tracking ... ok
 test test::fulfil::confirm_delivery_rules ... ok
-test test::fulfil::c13_fulfilment_requires_correct_state ... ok
 test test::fund::c06b_create_and_fund_insufficient_rolls_back_creation ... ok
-test test::fund::c06_fund_with_insufficient_balance_rejected ... ok
 test test::fund::c05_fund_order_locks_full_amount ... ok
-test test::fund::c07_fund_twice_rejected ... ok
+test test::fund::c06_fund_with_insufficient_balance_rejected ... ok
 test test::fund::c08_only_buyer_can_fund ... ok
+test test::fund::c07_fund_twice_rejected ... ok
 test test::fund::c09_create_and_fund_single_call ... ok
-test test::fund::xlm_orders_are_tracked_separately ... ok
 test test::release::c14_confirmed_order_releases_exact_amount_to_supplier ... ok
+test test::fund::xlm_orders_are_tracked_separately ... ok
 test test::release::c14b_buyer_may_also_release ... ok
 test test::release::c15_stranger_cannot_release ... ok
 test test::release::c15b_stranger_cannot_sign_as_supplier ... ok
 test test::release::c17_duplicate_release_rejected ... ok
-test test::release::c18_release_after_review_period_without_confirmation ... ok
-test test::release::short_demo_review_period ... ok
-test test::release::c26_cancelled_or_refunded_orders_cannot_be_released ... ok
 test test::release::c16_release_before_confirmation_rejected ... ok
+test test::release::c18_release_after_review_period_without_confirmation ... ok
+test test::release::c26_cancelled_or_refunded_orders_cannot_be_released ... ok
+test test::release::short_demo_review_period ... ok
 test test::create::c31_pagination_of_party_views ... ok
 test test::invariants::c30_invariants_hold_under_random_operations ... ok
-test result: ok. 45 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 26.90s
+test result: ok. 45 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 27.46s

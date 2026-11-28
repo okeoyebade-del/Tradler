@@ -46,5 +46,15 @@ buyer `GBBQCWWJPY7BTHUEKKMFEQO32YRCFS7UANBEV3DUPHDEPOL7B4ROSH5G`, supplier `GCXU
 | #3 | Released | Second smoke run; released to supplier (script lost RPC connection afterwards, before writing its report) |
 | #4 | Released | Third smoke run, scenario A (rows S01–S10 above) |
 | #5 | Refunded | Third smoke run, scenario B (rows S11–S13 above) |
+| #6 | Released | App audit run (2026-11-27): full lifecycle through the web app's own signing code |
+| #7 | Refunded | App audit run (2026-11-27): buyer cancel with `changed_plans` |
+| #8 | Released | First end-to-end UI run (2026-11-28) |
+| #9 | Refunded | First end-to-end UI run (2026-11-28) |
+| #10 | Released | Final end-to-end UI run (2026-11-28): every step with explorer links in [e2e-report.md](e2e-report.md) |
+| #11 | Refunded | Final end-to-end UI run (2026-11-28): see [e2e-report.md](e2e-report.md) |
 
-Totals: 5 created · 5 funded · 2 released · 3 refunded. All scripted; human participants come in M6.
+Totals: 11 created · 11 funded · 6 released · 5 refunded. All scripted or automated; human participants come in M6.
+
+## End-to-end UI run
+
+The web app itself was driven through both scenarios (release and refund) in Chrome with every step verified on chain: **18/18 passed**. Transactions, expected vs actual results, and screenshots: [e2e-report.md](e2e-report.md). Recording: [demo.mp4](demo.mp4).

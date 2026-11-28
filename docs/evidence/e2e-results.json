@@ -1,0 +1,212 @@
+{
+  "runAt": "2026-11-28T13:18:45.632Z",
+  "base": "http://localhost:3100",
+  "escrow": "CACYMFHPJ2B5FHKOYCQ2S3U4LMLAV74JSBVYLU32P6EESK3MXVSEQS76",
+  "buyer": "GBBQCWWJPY7BTHUEKKMFEQO32YRCFS7UANBEV3DUPHDEPOL7B4ROSH5G",
+  "supplier": "GCXU4FNVWFLFFVIQ3MZAMQCLVFX24INRN27JAGZ6GEJN2LCWLABUQVGK",
+  "stranger": "GAZCPFX72O3P6C24QP3SS3YP5HUCEDPQZ5CER2SLZVIE4TPK5WBYWILC",
+  "orders": {
+    "A": 10,
+    "B": 11
+  },
+  "passed": 18,
+  "total": 18,
+  "results": [
+    {
+      "id": "E01",
+      "scenario": "Landing page loads with live contract stats",
+      "expected": "Hero, live order count from the contract, no console errors",
+      "actual": "hero and live stats rendered",
+      "pass": true,
+      "txs": [],
+      "screenshot": "screenshots/01-landing.png",
+      "seconds": 21.7
+    },
+    {
+      "id": "E02",
+      "scenario": "Buyer browses without a wallet",
+      "expected": "Buyer app opens and invites a connect instead of blocking",
+      "actual": "/buy rendered without a wallet",
+      "pass": true,
+      "txs": [],
+      "screenshot": "screenshots/02-buyer-no-wallet.png",
+      "seconds": 3.1
+    },
+    {
+      "id": "E03",
+      "scenario": "Order form validates input",
+      "expected": "An invalid supplier address is flagged before anything is signed",
+      "actual": "invalid address message shown",
+      "pass": true,
+      "txs": [],
+      "screenshot": "screenshots/03-validation.png",
+      "seconds": 3.8
+    },
+    {
+      "id": "E04",
+      "scenario": "Buyer creates the order and locks 25 TUSDC (connect when you act)",
+      "expected": "Connect sheet opens on Create & lock; after signing the order is Funded and the escrow holds the full amount",
+      "actual": "order #10 Funded, escrowed 25 TUSDC on chain",
+      "pass": true,
+      "txs": [
+        "9133677f770533c3cc7f6dacfa60d132fd380533d70e6c92908318b6b34ff89c"
+      ],
+      "screenshot": "screenshots/06-order-funded.png",
+      "seconds": 17.9
+    },
+    {
+      "id": "E05",
+      "scenario": "Supplier connects and sees the locked order",
+      "expected": "Supplier dashboard lists the order as payment locked",
+      "actual": "order listed on supplier dashboard",
+      "pass": true,
+      "txs": [],
+      "screenshot": "screenshots/07-supplier-dashboard.png",
+      "seconds": 8.5
+    },
+    {
+      "id": "E06",
+      "scenario": "Supplier marks the order preparing",
+      "expected": "Status Processing on chain",
+      "actual": "Processing on chain",
+      "pass": true,
+      "txs": [
+        "bf697e5c7f8c263bc8a5e364a197a50216638b57467a4bc63e05088fedd959f9"
+      ],
+      "screenshot": null,
+      "seconds": 13.4
+    },
+    {
+      "id": "E07",
+      "scenario": "Supplier marks it shipped with a tracking reference",
+      "expected": "Status Shipped; tracking reference stored on chain",
+      "actual": "Shipped, shipment_ref DHL-FMYDL",
+      "pass": true,
+      "txs": [
+        "c69ced1b0ba5c3ea31ffe4d49c916db66927f97dd47aa78c6308ba79c1dbe67a"
+      ],
+      "screenshot": "screenshots/08-shipped.png",
+      "seconds": 8.1
+    },
+    {
+      "id": "E08",
+      "scenario": "Supplier submits the delivery confirmation note",
+      "expected": "Status Delivered; note stored; no release button for the supplier yet",
+      "actual": "Delivered on chain; supplier sees 'awaiting buyer'",
+      "pass": true,
+      "txs": [
+        "7382ea07cadf92582ce72b5b13f8d51ebcb8f13bde4bf17fcd0ae47a5dfcc0e9"
+      ],
+      "screenshot": "screenshots/09-delivered-awaiting-buyer.png",
+      "seconds": 11.7
+    },
+    {
+      "id": "E09",
+      "scenario": "Supplier tries to release before the buyer confirms",
+      "expected": "Contract rejects: ReviewPeriodActive (#14)",
+      "actual": "rejected with #14 ReviewPeriodActive",
+      "pass": true,
+      "txs": [],
+      "screenshot": null,
+      "seconds": 1.2
+    },
+    {
+      "id": "E10",
+      "scenario": "Buyer confirms delivery",
+      "expected": "Status Confirmed on chain",
+      "actual": "Confirmed on chain",
+      "pass": true,
+      "txs": [
+        "fbc492b6ad893e5baa2f11cdcb757ca283e9bd05ceb1cd10607e201b7a26e036"
+      ],
+      "screenshot": null,
+      "seconds": 12.8
+    },
+    {
+      "id": "E11",
+      "scenario": "Payment is released to the supplier (press and hold)",
+      "expected": "Status Released; supplier +25 TUSDC; escrow for the order 0",
+      "actual": "Released; supplier balance 226 -> 251 TUSDC",
+      "pass": true,
+      "txs": [
+        "5b77ba82fea9145d863b2cfffd838441a5399fef0941eb7595a85a40c71072bc"
+      ],
+      "screenshot": "screenshots/10-released.png",
+      "seconds": 14.5
+    },
+    {
+      "id": "E12",
+      "scenario": "Duplicate release attempt",
+      "expected": "Contract rejects: InvalidState (#3); no second payout",
+      "actual": "rejected with #3 InvalidState",
+      "pass": true,
+      "txs": [],
+      "screenshot": null,
+      "seconds": 4.3
+    },
+    {
+      "id": "E13",
+      "scenario": "Buyer creates and locks a second order",
+      "expected": "Order Funded on chain",
+      "actual": "order #11 Funded",
+      "pass": true,
+      "txs": [
+        "f13365f56faeb60bfdcd539a8e6fbf6bcc0af0150842b1f05c9611cf0a61639a"
+      ],
+      "screenshot": null,
+      "seconds": 17
+    },
+    {
+      "id": "E14",
+      "scenario": "A wallet that isn't part of the order",
+      "expected": "UI shows view-only notice; contract rejects its cancel with Unauthorized (#1)",
+      "actual": "view-only notice shown; cancel rejected with #1 Unauthorized",
+      "pass": true,
+      "txs": [],
+      "screenshot": "screenshots/11-stranger-view-only.png",
+      "seconds": 8.6
+    },
+    {
+      "id": "E15",
+      "scenario": "Buyer cancels the funded order and is refunded",
+      "expected": "Status Refunded; buyer gets the full 10 TUSDC back in the same transaction",
+      "actual": "Refunded; buyer balance back to 2749 TUSDC",
+      "pass": true,
+      "txs": [
+        "dacc287afb15118842f50c419ef6e722f3072808afb3f53e23e33a1a93fabbf2"
+      ],
+      "screenshot": "screenshots/12-refunded.png",
+      "seconds": 17.4
+    },
+    {
+      "id": "E16",
+      "scenario": "Repeat cancellation",
+      "expected": "Contract rejects: InvalidState (#3)",
+      "actual": "rejected with #3 InvalidState",
+      "pass": true,
+      "txs": [],
+      "screenshot": null,
+      "seconds": 0.5
+    },
+    {
+      "id": "E17",
+      "scenario": "Payment history",
+      "expected": "Released and refunded orders appear in the buyer's payments",
+      "actual": "both orders listed",
+      "pass": true,
+      "txs": [],
+      "screenshot": "screenshots/14-buyer-dashboard.png",
+      "seconds": 7.6
+    },
+    {
+      "id": "E18",
+      "scenario": "No errors in the browser console during the run",
+      "expected": "0 console errors",
+      "actual": "0 console errors",
+      "pass": true,
+      "txs": [],
+      "screenshot": null,
+      "seconds": 0
+    }
+  ]
+}
