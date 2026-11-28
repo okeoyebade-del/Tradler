@@ -227,7 +227,7 @@ const before = { buyer: await tusdc(BUYER), supplier: await tusdc(SUPPLIER) };
 // ---------- Scenario A: full lifecycle ----------
 await step("E01", "Landing page loads with live contract stats", "Hero, live order count from the contract, no console errors", async () => {
   await go("/");
-  await page.getByText("Release it on delivery").first().waitFor();
+  await page.getByText("Pay when it arrives").first().waitFor();
   videoStart = Math.max(0, (Date.now() - recordStart) / 1000 - 0.6);
   await caption("Tradler: the buyer's payment is locked in a Soroban escrow contract until delivery is confirmed.");
   await page.getByText(/orders?/i).first().waitFor();

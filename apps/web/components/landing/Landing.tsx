@@ -84,8 +84,8 @@ function Nav() {
           <span className="text-[19px] font-semibold tracking-[-0.04em]">tradler</span>
         </Link>
         <div className="flex items-center gap-7 text-[14px]">
-          <a href="#order" className="text-muted no-underline hover:text-text max-md:hidden">How an order moves</a>
-          <a href="#terms" className="text-muted no-underline hover:text-text max-md:hidden">Terms</a>
+          <a href="#order" className="text-muted no-underline hover:text-text max-md:hidden">How it works</a>
+          <a href="#terms" className="text-muted no-underline hover:text-text max-md:hidden">For both sides</a>
           <a href="#faq" className="text-muted no-underline hover:text-text max-md:hidden">Questions</a>
           <Link href="/buy" className="group inline-flex h-9 items-center gap-2 rounded-[6px] border border-border px-3.5 font-medium text-text no-underline transition-colors hover:border-text">
             Open app
@@ -112,13 +112,17 @@ function Hero({ recent }: { recent: Recent }) {
         <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease }}>
           <Link href="#order" className="group inline-flex h-8 items-center gap-2 rounded-full border border-border bg-surface/60 pr-3 pl-2.5 font-mono text-[11.5px] text-muted no-underline backdrop-blur transition-colors hover:border-muted">
             <LiveDot />
-            {recent ? `${recent.total} orders on the contract · ${formatAmount(recent.lockedTUSDC)} TUSDC in escrow now` : "Reading the escrow contract…"}
+            {recent
+              ? recent.lockedTUSDC > 0n
+                ? `${recent.total} orders so far · ${formatAmount(recent.lockedTUSDC)} TUSDC held for suppliers right now`
+                : `${recent.total} orders so far · every one paid out or refunded`
+              : "Loading live orders…"}
             <span className="text-subtle transition-transform group-hover:translate-x-0.5">→</span>
           </Link>
         </motion.div>
 
         <h1 className="mt-8 max-w-[980px] font-serif text-[clamp(50px,8vw,112px)] leading-[0.92] tracking-[-0.03em]">
-          {["Lock the payment.", "Release it on delivery."].map((line, i) => (
+          {["Buy from anyone.", "Pay when it arrives."].map((line, i) => (
             <span key={line} className="block overflow-hidden pb-[0.06em]">
               <motion.span className={`block ${i === 1 ? "text-muted" : ""}`} initial={{ y: "105%" }} animate={{ y: 0 }} transition={{ delay: 0.1 + i * 0.12, duration: 0.9, ease }}>
                 {line}
@@ -129,7 +133,7 @@ function Hero({ recent }: { recent: Recent }) {
 
         <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4, duration: 0.7, ease }} className="mt-8 flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <p className="max-w-[520px] text-[18px] leading-[1.55] text-muted">
-            Supplier payments held in an escrow contract on Stellar. Your supplier sees the money before they ship. It&apos;s released once delivery is confirmed, refunded if the order is cancelled.
+            Your payment is locked the moment you order, so your supplier knows the money is there before they start. They&apos;re paid when you confirm the goods arrived. If the order falls through, it comes straight back to you.
           </p>
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
             <Link href="/buy" className="group inline-flex h-12 items-center justify-center gap-2 rounded-[8px] bg-accent-solid px-5 text-[15px] font-medium text-white no-underline shadow-[inset_0_1px_0_#FFFFFF26] transition-colors hover:bg-accent-solid-hover">
@@ -141,7 +145,7 @@ function Hero({ recent }: { recent: Recent }) {
           </div>
         </motion.div>
         <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.7 }} className="mt-4 text-[13px] text-subtle lg:text-right">
-          No sign-up. Look around first, connect a wallet when you act.
+          No cut from Tradler. Only a small network fee per step.
         </motion.p>
 
         <div ref={ref} className="mt-14 [perspective:1400px] lg:mt-20">
@@ -157,11 +161,11 @@ function Hero({ recent }: { recent: Recent }) {
 /* ───────────────────────── Ticket (scroll-driven) ───────────────────────── */
 
 const STEPS = [
-  { stamp: "LOCKED", color: "#8B8BFF", title: "The buyer locks the payment.", body: "One signature creates the order and moves the full amount into the escrow contract. The supplier sees it before they do anything.", when: "Tue 24 Nov, 09:12" },
-  { stamp: "PREPARING", color: "#B4B4C6", title: "The supplier starts.", body: "Once they mark it preparing, the buyer can only cancel if the delivery deadline passes before it's marked delivered.", when: "Tue 24 Nov, 14:40" },
-  { stamp: "SHIPPED", color: "#B4B4C6", title: "It ships.", body: "A tracking reference goes on the order if there is one. Every step is its own Stellar transaction.", when: "Wed 25 Nov, 08:05" },
-  { stamp: "DELIVERED", color: "#F5B940", title: "Delivered, with a note.", body: "The supplier writes who received it, where, and the waybill. The buyer's review period starts now, and the order can no longer be cancelled by the buyer.", when: "Thu 26 Nov, 16:22" },
-  { stamp: "RELEASED", color: "#4CD490", title: "Paid, exactly once.", body: "The buyer confirms and either side releases. If the buyer goes quiet, the supplier can release when the review period ends.", when: "Fri 27 Nov, 10:03" },
+  { stamp: "LOCKED", color: "#8B8BFF", title: "You place the order. The money is set aside.", body: "The full amount is held in escrow, not sent to the supplier. They can see it's there before they buy materials or ship anything.", when: "Tue 24 Nov, 09:12" },
+  { stamp: "PREPARING", color: "#B4B4C6", title: "The supplier gets to work.", body: "They mark the order as being prepared. From here, the buyer can still cancel if the delivery deadline passes before the goods arrive.", when: "Tue 24 Nov, 14:40" },
+  { stamp: "SHIPPED", color: "#B4B4C6", title: "It's on the way.", body: "The supplier adds the tracking or waybill number, so both sides know where the goods are.", when: "Wed 25 Nov, 08:05" },
+  { stamp: "DELIVERED", color: "#F5B940", title: "Delivered, with proof.", body: "The supplier records who received it and where. The buyer now has a review period to check the goods.", when: "Thu 26 Nov, 16:22" },
+  { stamp: "RELEASED", color: "#4CD490", title: "The supplier gets paid.", body: "The buyer confirms the goods are right and the full amount goes to the supplier, exactly once. If the buyer goes quiet, the supplier can collect it when the review period ends.", when: "Fri 27 Nov, 10:03" },
 ] as const;
 
 function TicketScroll() {
@@ -177,7 +181,7 @@ function TicketScroll() {
           <div className="mx-auto grid w-full max-w-[1280px] grid-cols-1 items-center gap-6 px-5 sm:px-8 lg:grid-cols-[minmax(0,1fr)_440px] lg:items-start lg:gap-16">
 
             <div className="flex min-w-0 flex-col gap-6 max-lg:order-2">
-              <h2 className="font-serif text-[clamp(32px,4vw,56px)] leading-none tracking-[-0.02em] max-lg:hidden">How an order moves</h2>
+              <h2 className="font-serif text-[clamp(32px,4vw,56px)] leading-none tracking-[-0.02em] max-lg:hidden">How it works</h2>
               <ol className="flex flex-col">
                 {STEPS.map((s, i) => (
                   <li key={s.stamp} className={`border-t border-hairline py-4 transition-opacity duration-300 lg:py-5 ${i === step ? "opacity-100" : "opacity-55 max-lg:hidden"}`}>
@@ -300,15 +304,15 @@ function Ticket({ step }: { step: number }) {
 /* ───────────────────────── Terms sheet ───────────────────────── */
 
 const TERMS: [string, string][] = [
-  ["You lock the full amount with one signature. It sits in the contract, not with us.", "You see the payment is locked before you buy materials or ship anything."],
-  ["Changed your mind before they start? Cancel, and it comes straight back.", "Can't fill the order? Decline it any time before the buyer confirms. They're refunded in the same transaction."],
-  ["If they miss the delivery deadline and haven't marked it delivered, you can still cancel, even mid-shipment.", "Add a short delivery note on-chain: who received it, where, and the waybill."],
-  ["You read the note and check the goods within your review period. If you don't respond by then, the supplier can release the payment.", "If the buyer goes quiet, you can release the payment yourself once the review period ends."],
+  ["You never pay up front and hope. The money is held until the goods arrive.", "No more starting work on a promise. You see the payment is locked before you spend a thing."],
+  ["Changed your mind before they start? Cancel and get the full amount back, right away.", "Can't fill the order? Decline it any time before the buyer confirms, and they're refunded right away."],
+  ["Supplier missed the delivery deadline? You can still cancel for a full refund, even mid-shipment.", "Record every delivery: who received it, where, and the waybill. It's your proof."],
+  ["You get time to check the goods before the money moves, and you choose how long.", "No chasing invoices. If the buyer goes quiet after delivery, you collect the payment once the review period ends."],
 ];
 
 function TermsSheet() {
   return (
-    <Clause id="terms" title="Two sides, one set of terms. Both can read them.">
+    <Clause id="terms" title="Fair to the buyer. Fair to the supplier.">
       <div className="grid grid-cols-1 md:grid-cols-2">
         {(["If you're buying", "If you're supplying"] as const).map((h, col) => (
           <div key={h} className={`flex flex-col ${col === 0 ? "md:border-r md:border-hairline md:pr-10" : "max-md:mt-14 md:pl-10"}`}>
@@ -327,7 +331,7 @@ function TermsSheet() {
               </motion.p>
             ))}
             <Link href={col === 0 ? "/buy" : "/supply"} className="group mt-1 inline-flex items-center gap-2 self-start border-t border-hairline pt-5 text-[15px] font-medium text-accent no-underline">
-              Open the {col === 0 ? "buyer" : "supplier"} app <span className="transition-transform group-hover:translate-x-1">→</span>
+              {col === 0 ? "Start buying" : "Start supplying"} <span className="transition-transform group-hover:translate-x-1">→</span>
             </Link>
           </div>
         ))}
@@ -339,12 +343,12 @@ function TermsSheet() {
 /* ───────────────────────── FAQ ───────────────────────── */
 
 const FAQ: [string, string][] = [
-  ["Do I need a wallet to look around?", "No. Open the buyer or supplier app and look at everything first. You only connect a Stellar wallet, like Freighter or xBull, when you create, lock, ship or release an order."],
-  ["Who holds the money while an order is open?", "The escrow contract does, not Tradler and not the supplier. It can only send the money to that order's supplier when it's released, or back to that order's buyer if the order is cancelled."],
-  ["What if the supplier never delivers?", "Before they start, you can cancel any time and get the full amount back. After they start, you can still cancel once the delivery deadline passes, as long as they haven't marked it delivered. Once it's marked delivered you can't cancel: you have the review period to check, and after it ends the supplier can release the payment. Escrow protects the payment, not the goods, so agree clear terms with your supplier."],
-  ["What if the buyer never confirms delivery?", "Once the supplier marks the order delivered, the buyer has a review period, which they choose when they create the order. If it ends without a response, the supplier can release the payment themselves."],
-  ["Which currencies can I pay in?", "TUSDC, a dollar stablecoin, and XLM, Stellar's own currency. Each order is in one of them, and the supplier is paid in the same one."],
-  ["What does it cost?", "Tradler takes no cut. Each step is a Stellar transaction with a small network fee, paid in XLM from your wallet."],
+  ["Who holds the money while an order is open?", "Neither Tradler nor the supplier. It's held by an escrow contract on the Stellar network that can do only two things with it: pay that order's supplier, or refund that order's buyer."],
+  ["Can Tradler take, freeze or redirect my payment?", "No. Nobody at Tradler can touch an order's money. Only the buyer and the supplier of that order can act on it, and only by the rules on this page."],
+  ["What if the supplier never delivers?", "Before they start, you can cancel any time and get the full amount back. After they start, you can still cancel once the delivery deadline passes, as long as the goods haven't been marked delivered. After delivery you have the review period to check the goods; if you don't respond by the end of it, the supplier can collect the payment. Escrow protects the payment, not the quality of the goods, so agree clear terms with your supplier."],
+  ["What if the buyer never confirms delivery?", "Once you mark the order delivered, the buyer has a review period, which they chose when they placed the order. If it ends without a response, you can collect the payment yourself."],
+  ["Which currencies can I pay in?", "Dollars, as TUSDC (a dollar stablecoin), or XLM. The supplier is paid in the same currency you put in."],
+  ["What does it cost?", "Tradler takes no cut of your payments. Each step only carries a small Stellar network fee."],
 ];
 
 function Faq() {
@@ -400,8 +404,8 @@ function Closing() {
         transition={{ duration: 0.7, ease }}
         className="relative mx-auto flex max-w-[1280px] flex-col items-center gap-6 px-5 py-24 text-center sm:px-8 lg:py-32"
       >
-        <h2 className="max-w-[760px] font-serif text-[clamp(40px,5.5vw,72px)] leading-[0.98] tracking-[-0.02em]">Pay your next supplier through escrow.</h2>
-        <p className="max-w-[480px] text-[17px] leading-relaxed text-muted">Pick your side and look around. You only connect a wallet when you create, lock, ship or release.</p>
+        <h2 className="max-w-[760px] font-serif text-[clamp(40px,5.5vw,72px)] leading-[0.98] tracking-[-0.02em]">Your next order, without the risk.</h2>
+        <p className="max-w-[480px] text-[17px] leading-relaxed text-muted">Buyers keep their money safe until the goods arrive. Suppliers know they&apos;ll be paid before they start.</p>
         <div className="mt-2 flex flex-col gap-3 sm:flex-row">
           <Link href="/buy" className="group inline-flex h-12 items-center justify-center gap-2 rounded-[8px] bg-accent-solid px-5 text-[15px] font-medium text-white no-underline shadow-[inset_0_1px_0_#FFFFFF26] transition-colors hover:bg-accent-solid-hover">
             I&apos;m buying <span className="transition-transform group-hover:translate-x-0.5">→</span>
@@ -420,7 +424,7 @@ function Closing() {
 const FOOTER: { title: string; links: [string, string, boolean?][] }[] = [
   { title: "Buyers", links: [["Open the buyer app", "/buy"], ["Create an order", "/buy/new"], ["Payment history", "/buy/payments"]] },
   { title: "Suppliers", links: [["Open the supplier app", "/supply"], ["Payments received", "/supply/payments"]] },
-  { title: "Learn", links: [["How an order moves", "#order"], ["Terms for both sides", "#terms"], ["Questions", "#faq"]] },
+  { title: "Learn", links: [["How it works", "#order"], ["For both sides", "#terms"], ["Questions", "#faq"]] },
   {
     title: "On Stellar",
     links: [
@@ -440,7 +444,7 @@ function Footer() {
             <LogoMark size={26} />
             <span className="text-[19px] font-semibold tracking-[-0.04em]">tradler</span>
           </Link>
-          <p className="max-w-[280px] text-[14px] leading-relaxed text-muted">Supplier payments held in escrow on Stellar. Released on delivery, refunded on cancel.</p>
+          <p className="max-w-[280px] text-[14px] leading-relaxed text-muted">Safe payments between buyers and suppliers. Paid on delivery, refunded if the order falls through.</p>
           <span className="flex items-center gap-2 font-mono text-[11.5px] text-subtle">
             <span className="size-1.5 rounded-full bg-accent" />
             Contract {shortAddress(ESCROW_CONTRACT_ID)}
@@ -468,7 +472,7 @@ function Footer() {
 
       <div className="mx-auto flex max-w-[1280px] flex-wrap items-center justify-between gap-3 border-t border-hairline px-5 py-5 text-[12.5px] text-subtle sm:px-8">
         <span>© 2026 Tradler</span>
-        <span>Non-custodial. Tradler never holds your funds.</span>
+        <span>Tradler never holds your money.</span>
       </div>
 
     </footer>

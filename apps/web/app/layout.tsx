@@ -8,8 +8,8 @@ const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"]
 const instrument = Instrument_Serif({ variable: "--font-instrument", subsets: ["latin"], weight: "400", style: ["normal", "italic"] });
 
 export const metadata: Metadata = {
-  title: "Tradler · Supplier payments held in escrow",
-  description: "Lock the payment. Release it on delivery. Supplier payments held in a Soroban escrow contract on Stellar.",
+  title: "Tradler · Buy from anyone. Pay when it arrives.",
+  description: "Your payment is held in escrow until the goods arrive. Suppliers know they'll be paid before they start. No cut from Tradler.",
 };
 
 export const viewport: Viewport = {
