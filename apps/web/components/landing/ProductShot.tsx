@@ -61,7 +61,7 @@ export function ProductShot() {
           <span className="size-2.5 rounded-full bg-raised-2" />
           <span className="size-2.5 rounded-full bg-raised-2" />
           <span className="mx-auto flex h-6 items-center gap-1.5 rounded-[6px] bg-raised px-3 font-mono text-[11px] text-subtle">
-            <LockIcon size={10} /> tradler.app/buy
+            <LockIcon size={10} /> tradler.xyz/buy
           </span>
           <span className="w-[42px]" />
         </div>
