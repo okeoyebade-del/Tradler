@@ -3,6 +3,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import type { ISupportedWallet } from "@creit.tech/stellar-wallets-kit/types";
 import { NETWORK_PASSPHRASE } from "./config";
+import { e2eBridge, e2eKit } from "./e2e-wallet";
 
 type Kit = (typeof import("@creit.tech/stellar-wallets-kit/sdk"))["StellarWalletsKit"];
 
@@ -62,6 +63,26 @@ export function WalletProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     let cancelled = false;
     (async () => {
+      const bridge = e2eBridge();
+      if (bridge) {
+        // Automated test run: the runner provides the wallets (see lib/e2e-wallet.ts).
+        const k = e2eKit(bridge);
+        kit.current = k as unknown as Kit;
+        setWallets(await k.refreshSupportedWallets());
+        setWalletsLoaded(true);
+        let saved: string | null = null;
+        try {
+          saved = localStorage.getItem(STORAGE_KEY);
+        } catch {
+          /* storage blocked */
+        }
+        if (saved && bridge.wallets.some((w) => w.id === saved)) {
+          k.setWallet(saved);
+          setAddress((await k.getAddress()).address);
+        }
+        setReady(true);
+        return;
+      }
       // Only wallets that work without extra setup. MetaMask's Stellar snap is left out: it tries to
       // restore a session as soon as it's constructed and times out when the snap isn't installed.
       // Lobstr is left out too: its extension can't be told which network to sign for, so it can't use Testnet.

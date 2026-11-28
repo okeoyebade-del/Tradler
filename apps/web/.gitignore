@@ -42,3 +42,5 @@ next-env.d.ts
 
 # keep the env template
 !.env.example
+/.next-e2e/
+/e2e/out/
